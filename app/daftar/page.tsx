@@ -6,7 +6,7 @@ import { DEFAULT_HARGA_SETTING, HargaSetting, hitungHarga, hitungHargaAdikKakak,
 import { ToastProvider, showToast } from '@/components/ui/Toast'
 
 const KELAS_LIST = [
-  { id: 'semi_privat', label: 'Semi Privat', desc: 'Belajar bersama dengan maks 4 anak' },
+  { id: 'semi_privat', label: 'Semi Privat', desc: 'Belajar bersama, maks 4 anak/lebih jika kemampuan anak sama' },
   { id: 'eksklusif', label: 'Eksklusif', desc: 'Sesi khusus 1-on-1 dengan instruktur' },
   { id: 'adik_kakak', label: 'Adik Kakak', desc: '2-5 bersaudara sekaligus, hemat per anak' },
 ]
