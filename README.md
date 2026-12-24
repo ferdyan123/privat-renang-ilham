@@ -116,7 +116,12 @@ Di Supabase → Storage → New bucket:
 - Nama: `bukti-tf`
 - Public: **ON**
 
-### 5. Jalankan development server
+### 5. Siapkan landing page
+
+Jalankan isi `supabase/landing-page.sql` di Supabase → SQL Editor. Ini membuat tabel `lp_media`, `lp_setting`, dan bucket `landing`.
+Foto, testimoni, dan teksnya diatur dari `/dashboard/landing`.
+
+### 6. Jalankan development server
 
 ```bash
 npm run dev

@@ -293,8 +293,13 @@ function KartuContent() {
 
           {/* List sesi hadir */}
           <div className="px-5 py-3">
-            <div className="text-[12px] font-semibold text-gray-400 mb-2">
-              Sesi yang ditagih ({data.jumlah_hadir}x hadir)
+            <div className="mb-2">
+              <div className="text-[12px] font-semibold text-gray-500">
+                Riwayat kehadiran ({data.jumlah_hadir}x hadir)
+              </div>
+              <div className="text-[11px] text-gray-400 mt-0.5">
+                Kuota yang sudah dipakai di bulan sebelumnya
+              </div>
             </div>
             <div className="flex flex-col gap-1.5">
               {data.sesi_detail.map((s, i) => (
@@ -312,9 +317,9 @@ function KartuContent() {
           {/* Status badge */}
           <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between">
             <div>
-              <div className="text-[11px] text-gray-400 mb-0.5">Status pembayaran</div>
+              <div className="text-[11px] text-gray-400 mb-0.5">Status pembayaran bulan selanjutnya</div>
               <div className={`text-[13px] font-semibold ${sudahLunas ? 'text-green-600' : menunggu ? 'text-yellow-600' : 'text-gray-700'}`}>
-                {sudahLunas ? '✓ Lunas' : menunggu ? '⏳ Menunggu konfirmasi' : 'Belum dibayar'}
+                {sudahLunas ? '✓ Lunas' : menunggu ? '⏳ Menunggu konfirmasi' : 'Belum ada pembayaran'}
               </div>
             </div>
             <div className={`w-10 h-10 rounded-full flex items-center justify-center ${sudahLunas ? 'bg-green-50' : menunggu ? 'bg-yellow-50' : 'bg-gray-50'}`}>
@@ -326,8 +331,13 @@ function KartuContent() {
         {/* Info rekening — tampil jika belum bayar */}
         {!submitted && (
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <div className="text-[13px] font-bold text-[#185FA5] mb-3 flex items-center gap-2">
-              <i className="ti ti-credit-card text-base" />Info Pembayaran
+            <div className="mb-3">
+              <div className="text-[13px] font-bold text-[#185FA5] flex items-center gap-2">
+                <i className="ti ti-credit-card text-base" />Info Pembayaran
+              </div>
+              <div className="text-[12px] text-gray-500 mt-1">
+                Pembayaran ini untuk kuota latihan bulan selanjutnya
+              </div>
             </div>
             <div className="flex flex-col gap-2 text-[13px]">
               <div className="flex justify-between">

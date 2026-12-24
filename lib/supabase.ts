@@ -1008,3 +1008,89 @@ export const updateHargaSetting = async (setting: HargaSetting) => {
     .upsert({ id: 'default', ...setting, updated_at: new Date().toISOString() })
   if (error) throw error
 }
+
+// ── Landing page (foto latihan, testimoni WA, teks) ────────────────────────
+// Tabel & bucket-nya dibuat lewat supabase/landing-page.sql
+
+export type LpJenis = 'foto' | 'testimoni'
+
+export interface LpMedia {
+  id: string
+  jenis: LpJenis
+  url: string
+  path: string
+  keterangan: string | null
+  lebar: number
+  tinggi: number
+  urutan: number
+  tampil: boolean
+}
+
+export interface LpSetting {
+  judul: string
+  subjudul: string
+  nomor_wa: string
+}
+
+const LP_BUCKET = 'landing'
+
+export const DEFAULT_LP_SETTING: LpSetting = {
+  judul: 'Dari takut air, jadi susah disuruh naik',
+  subjudul: 'Les renang privat bareng Coach Ilham untuk anak, dewasa, dan anak berkebutuhan khusus. Jadwalnya bisa pilih sendiri.',
+  nomor_wa: '',
+}
+
+export const getLpMedia = async (hanyaTampil = false): Promise<LpMedia[]> => {
+  let q = supabase.from('lp_media').select('*').order('urutan').order('created_at')
+  if (hanyaTampil) q = q.eq('tampil', true)
+  const { data, error } = await q
+  if (error) throw error
+  return data ?? []
+}
+
+export const getLpSetting = async (): Promise<LpSetting> => {
+  const { data, error } = await supabase.from('lp_setting').select('*').eq('id', 'default').maybeSingle()
+  if (error) throw error
+  return {
+    judul: data?.judul || DEFAULT_LP_SETTING.judul,
+    subjudul: data?.subjudul || DEFAULT_LP_SETTING.subjudul,
+    nomor_wa: data?.nomor_wa || '',
+  }
+}
+
+export const updateLpSetting = async (s: LpSetting) => {
+  const { error } = await supabase
+    .from('lp_setting')
+    .upsert({ id: 'default', ...s, updated_at: new Date().toISOString() })
+  if (error) throw error
+}
+
+export const uploadLpMedia = async (
+  jenis: LpJenis, gambar: { blob: Blob; lebar: number; tinggi: number }, urutan: number
+) => {
+  const path = `${jenis}/${crypto.randomUUID()}.jpg`
+  const { error: upErr } = await supabase.storage
+    .from(LP_BUCKET)
+    .upload(path, gambar.blob, { contentType: 'image/jpeg', cacheControl: '31536000' })
+  if (upErr) throw upErr
+  const { data } = supabase.storage.from(LP_BUCKET).getPublicUrl(path)
+  const { error } = await supabase.from('lp_media').insert({
+    jenis, path, url: data.publicUrl, lebar: gambar.lebar, tinggi: gambar.tinggi, urutan, tampil: true,
+  })
+  if (error) {
+    // Jangan ninggalin file yatim di storage
+    await supabase.storage.from(LP_BUCKET).remove([path])
+    throw error
+  }
+}
+
+export const updateLpMedia = async (id: string, isi: Partial<Pick<LpMedia, 'keterangan' | 'urutan' | 'tampil'>>) => {
+  const { error } = await supabase.from('lp_media').update(isi).eq('id', id)
+  if (error) throw error
+}
+
+export const deleteLpMedia = async (m: LpMedia) => {
+  const { error } = await supabase.from('lp_media').delete().eq('id', m.id)
+  if (error) throw error
+  await supabase.storage.from(LP_BUCKET).remove([m.path])
+}

@@ -194,17 +194,17 @@ function KirimPageContent() {
     const harga = (selectedEntitas?.members.reduce((s, m) => s + (m.harga ?? 0), 0)) ?? 0
     const isGroup = (selectedEntitas?.members.length ?? 1) > 1
     const msg =
-`*Tagihan Les Renang - Privat Renang Ilham* 🏊
+`*Pembayaran Les Renang Bulan Selanjutnya - Privat Renang Ilham* 🏊
 
 Halo orang tua dari *${namaDisplay}* 👋
 
-Berikut detail tagihan siklus #${siklus.siklusBerikutnya}:
+Kuota latihan bulan sebelumnya sudah terpakai semua. Berikut detail pembayaran untuk kuota latihan bulan selanjutnya:
 
 👤 *Nama:* ${namaDisplay}
 📦 *Paket:* ${muridRepresentative.paket}${isGroup ? ` (${selectedEntitas?.members.length} anak)` : ''} (${muridRepresentative.jumlah_sesi ?? 4}x/bulan)
 📅 *Jadwal:* ${jadwalLabel}
-✅ *Kehadiran:* ${siklus.jumlahTarget}x hadir
-💰 *Total tagihan:* ${harga > 0 ? fmtRupiah(harga) : 'sesuai paket'}
+✅ *Riwayat kehadiran:* ${siklus.jumlahTarget}x hadir (kuota bulan sebelumnya)
+💰 *Total pembayaran:* ${harga > 0 ? fmtRupiah(harga) : 'sesuai paket'}
 
 💳 *Pembayaran:*
 Silakan transfer ke:
@@ -212,7 +212,7 @@ Nama Rekening: ${REKENING.nama}
 Bank: ${REKENING.bank}
 No. Rekening: ${REKENING.nomor}
 
-📋 *Lihat detail & upload bukti bayar:*
+📋 *Lihat riwayat kehadiran & upload bukti bayar:*
 ${generatedLink}
 
 *Pesan ini dikirim secara otomatis oleh sistem. Setelah melakukan pembayaran, mohon untuk mengunggah bukti transfer melalui tautan di atas ya Bapak/Ibu. Apabila ada pertanyaan atau kendala, silakan balas pesan ini. Terima kasih banyak Bapak/Ibu 🙏*
