@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
 // Tombol daftar yang nempel di bawah layar HP, di antara bagian pembuka dan penutup
-export default function TombolBawah({ linkWa }: { linkWa: string }) {
+export default function TombolBawah({ linkWa, linkDaftar }: { linkWa: string; linkDaftar: string }) {
   const [tampil, setTampil] = useState(false)
   useEffect(() => {
     const terlihat = new Set<Element>()
@@ -16,7 +16,7 @@ export default function TombolBawah({ linkWa }: { linkWa: string }) {
   }, [])
   return (
     <div className={`lp-bawah sm:hidden ${tampil ? '' : 'lp-bawah-sembunyi'}`} inert={tampil ? undefined : ('' as any)}>
-      <Link href="/daftar" className="lp-tombol lp-tombol-kuning flex-1">Pilih jadwal latihan</Link>
+      <Link href={linkDaftar} className="lp-tombol lp-tombol-kuning flex-1">Pilih jadwal latihan</Link>
       {linkWa && (
         <a href={linkWa} target="_blank" rel="noopener" aria-label="Tanya lewat WhatsApp" className="lp-tombol lp-tombol-putih !px-0 w-[52px]">
           <i className="ti ti-brand-whatsapp text-[22px]" aria-hidden />

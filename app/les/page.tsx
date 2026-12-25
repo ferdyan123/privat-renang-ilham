@@ -11,11 +11,8 @@ import TombolBawah from '@/components/landing/TombolBawah'
 import '@/components/landing/landing.css'
 
 // Font disimpan di proyek supaya build tidak bergantung ke Google Fonts
-const judulFont = localFont({ src: '../components/landing/font/baloo2-800.woff2', weight: '800', variable: '--font-judul' })
-const isiFont = localFont({ src: '../components/landing/font/plus-jakarta-sans.woff2', weight: '200 800', variable: '--font-isi' })
-
-// Di-cache biar cepat dibuka. Admin Atur LP membuang cache ini tiap ada perubahan
-export const revalidate = 60
+const judulFont = localFont({ src: '../../components/landing/font/baloo2-800.woff2', weight: '800', variable: '--font-judul' })
+const isiFont = localFont({ src: '../../components/landing/font/plus-jakarta-sans.woff2', weight: '200 800', variable: '--font-isi' })
 
 const judulSeo = 'Les Renang Privat Anak dan Dewasa | Privat Renang Ilham'
 const deskripsiSeo = 'Les renang privat bareng Coach Ilham untuk anak, dewasa, dan anak ABK. Jadwal pilih sendiri, daftar online.'
@@ -24,8 +21,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://privat-renang-ilham.vercel.app'),
   title: judulSeo,
   description: deskripsiSeo,
-  alternates: { canonical: '/' },
-  openGraph: { title: judulSeo, description: deskripsiSeo, url: '/', locale: 'id_ID', type: 'website', images: ['/icon-512.png'] },
+  alternates: { canonical: '/les' },
+  openGraph: { title: judulSeo, description: deskripsiSeo, url: '/les', locale: 'id_ID', type: 'website', images: ['/icon-512.png'] },
 }
 
 const JANJI = 'Takut air itu wajar. Mulai dari berani masuk kolam, lalu mengapung, lalu meluncur, sampai akhirnya bisa berenang sendiri.'
@@ -45,7 +42,11 @@ const Gelombang = ({ warna, tinggi, lama, lawan }: { warna: string; tinggi: numb
   </svg>
 )
 
-export default async function LandingPage() {
+// Dibuka dari link yang di-generate di halaman Slot: /les?pemilik=Nama.
+// Pemilik diteruskan ke form daftar karena menentukan rekening pembayaran
+export default async function LandingPage({ searchParams }: { searchParams: { pemilik?: string | string[] } }) {
+  const pemilik = [searchParams.pemilik].flat()[0]?.trim()
+  const linkDaftar = pemilik ? `/daftar?pemilik=${encodeURIComponent(pemilik)}` : '/daftar'
   const { setting, foto, testimoni, harga, kolam, jadwal, linkWa } = await ambilDataLanding()
 
   const kataJudul = setting.judul.split(' ')
@@ -59,7 +60,7 @@ export default async function LandingPage() {
         <header className="lp-wadah w-full h-[76px] flex-none flex items-center gap-3">
           <Image src="/logo-app.png" alt="" width={38} height={38} className="rounded-[11px] bg-white" />
           <span className="font-bold text-[16px]">Privat Renang Ilham</span>
-          <Link href="/daftar" className="lp-tombol lp-tombol-putih !h-11 !px-5 !text-[15px] ml-auto">Daftar</Link>
+          <Link href={linkDaftar} className="lp-tombol lp-tombol-putih !h-11 !px-5 !text-[15px] ml-auto">Daftar</Link>
         </header>
         <section className="lp-wadah w-full flex-none pt-6 sm:pt-10 relative z-10">
           <h1 aria-label={setting.judul}>
@@ -67,7 +68,7 @@ export default async function LandingPage() {
           </h1>
           <p className="lp-susul mt-5 text-[17px] sm:text-[19px] leading-relaxed max-w-[46ch]" style={gaya({ '--tunda': '.55s' })}>{setting.subjudul}</p>
           <div className="lp-susul mt-7 flex flex-wrap gap-3" style={gaya({ '--tunda': '.7s' })}>
-            <Link href="/daftar" className="lp-tombol lp-tombol-kuning">Pilih jadwal latihan</Link>
+            <Link href={linkDaftar} className="lp-tombol lp-tombol-kuning">Pilih jadwal latihan</Link>
             {linkWa && (
               <a href={linkWa} target="_blank" rel="noopener" className="lp-tombol lp-tombol-putih">
                 <i className="ti ti-brand-whatsapp text-xl" aria-hidden />Tanya dulu
@@ -97,7 +98,7 @@ export default async function LandingPage() {
 
       <Ombak dari="#FFFFFF" ke="#FFD23F" />
       <section className="bg-[#FFD23F] pt-10 pb-14 sm:pt-14 sm:pb-20">
-        <div className="lp-wadah"><PilihKelas harga={harga} /></div>
+        <div className="lp-wadah"><PilihKelas harga={harga} linkDaftar={linkDaftar} /></div>
       </section>
       <Ombak dari="#FFD23F" ke={foto.length ? '#06306B' : '#FFFFFF'} />
 
@@ -215,7 +216,7 @@ export default async function LandingPage() {
           <div className="md:pb-16" data-muncul>
             <h2 className="lp-h2 !text-[clamp(42px,6.4vw,76px)] !leading-none">Kolamnya siap. Tinggal nyemplung.</h2>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/daftar" className="lp-tombol lp-tombol-kuning">Pilih jadwal latihan</Link>
+              <Link href={linkDaftar} className="lp-tombol lp-tombol-kuning">Pilih jadwal latihan</Link>
               {linkWa && <a href={linkWa} target="_blank" rel="noopener" className="lp-tombol lp-tombol-putih"><i className="ti ti-brand-whatsapp text-xl" aria-hidden />Tanya dulu</a>}
             </div>
           </div>
@@ -227,7 +228,7 @@ export default async function LandingPage() {
         <div className="bg-[#06306B] -mt-px h-8" />
       </section>
 
-      <TombolBawah linkWa={linkWa} />
+      <TombolBawah linkWa={linkWa} linkDaftar={linkDaftar} />
     </div>
   )
 }

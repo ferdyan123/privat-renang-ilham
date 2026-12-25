@@ -31,7 +31,7 @@ function Pilihan<T extends string | number>({ judul, nama, isi, nilai, ubah }: {
   )
 }
 
-export default function PilihKelas({ harga }: { harga: HargaSetting }) {
+export default function PilihKelas({ harga, linkDaftar }: { harga: HargaSetting; linkDaftar: string }) {
   const [siapa, setSiapa] = useState<Siapa>('normal')
   const [caraPilih, setCara] = useState<Cara>('teman')
   const [sesi, setSesi] = useState(4)
@@ -76,7 +76,7 @@ export default function PilihKelas({ harga }: { harga: HargaSetting }) {
               <div className="lp-angka text-[38px] leading-none font-extrabold tabular-nums">{fmtRupiah(angka)}</div>
               <div className="mt-1.5 text-[14px] text-[#35557D]">{hasil.satuan}</div>
             </div>
-            <Link href="/daftar" className="lp-tombol lp-tombol-biru">Daftar kelas ini</Link>
+            <Link href={linkDaftar} className="lp-tombol lp-tombol-biru">Daftar kelas ini</Link>
           </div>
           <p className="mt-5 pt-4 border-t border-[#D5E3F2] text-[14px] text-[#35557D]">Tiket masuk kolam dibayar terpisah.</p>
         </div>

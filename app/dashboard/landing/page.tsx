@@ -133,7 +133,7 @@ export default function AturLandingPage() {
     <div className="max-w-[720px] mx-auto flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[13px] text-text-muted">Perubahan di sini langsung muncul di landing page.</p>
-        <a href="/" target="_blank"
+        <a href="/les" target="_blank"
           className="flex-shrink-0 flex items-center gap-1.5 border border-border rounded-md px-3 py-2 text-[13px] font-medium text-blue hover:bg-blue-light">
           <i className="ti ti-external-link" />Lihat LP
         </a>

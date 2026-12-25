@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { DEFAULT_LP_SETTING, getHargaSetting, getJadwalSlot, getLpMedia, getLpSetting, type JadwalSlot } from './supabase'
 
 // Isi dan data landing page
@@ -27,7 +28,8 @@ const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']
 const namaKolam = (k: string) => k.replace(/^kolam\s+/i, '').trim().split(/\s+/)
   .map((w) => (w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase())).join(' ')
 
-export async function ambilDataLanding() {
+// Di-cache biar cepat dibuka. Admin Atur LP membuang cache ini tiap ada perubahan
+export const ambilDataLanding = unstable_cache(async () => {
   const [setting, media, harga, semuaSlot] = await Promise.all([
     getLpSetting().catch(() => DEFAULT_LP_SETTING),
     getLpMedia(true).catch(() => []),
@@ -52,4 +54,4 @@ export async function ambilDataLanding() {
     foto: media.filter((m) => m.jenis === 'foto'),
     testimoni: media.filter((m) => m.jenis === 'testimoni'),
   }
-}
+}, ['landing'], { revalidate: 60, tags: ['landing'] })

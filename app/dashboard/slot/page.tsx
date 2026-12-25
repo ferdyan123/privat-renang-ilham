@@ -153,7 +153,8 @@ function SlotPageContent() {
       return
     }
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || window.location.origin
-    const link = `${appUrl}/daftar?pemilik=${encodeURIComponent(pemilikFinal)}`
+    // Buka landing page dulu, tombol daftarnya meneruskan pemilik ke form
+    const link = `${appUrl}/les?pemilik=${encodeURIComponent(pemilikFinal)}`
     setGeneratedLink(link)
     showToast('Link berhasil dibuat ✓', 'success')
   }

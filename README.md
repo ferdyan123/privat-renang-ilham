@@ -9,6 +9,7 @@ Sistem manajemen les renang berbasis Next.js 14 + Supabase.
 | Route | Deskripsi |
 |-------|-----------|
 | `/dashboard` | Admin dashboard (absensi, murid, jadwal, rekap, grafik, kirim kartu) |
+| `/les?pemilik=NAMA` | Landing page, dibuka dari link yang di-generate di halaman Slot. Pemilik rekening diteruskan ke form daftar |
 | `/daftar` | Form pendaftaran murid baru (publik, bisa dibagikan ke orang tua) |
 | `/kartu?murid=ID&bulan=YYYY-MM` | Kartu kehadiran (link unik per murid per bulan) |
 
